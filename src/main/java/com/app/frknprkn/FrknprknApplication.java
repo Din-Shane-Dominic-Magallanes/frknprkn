@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class FrknprknApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(FrknprknApplication.class, args);
+        SpringApplication.run(FrknprknApplication.class, args);
 	}
 
 }
