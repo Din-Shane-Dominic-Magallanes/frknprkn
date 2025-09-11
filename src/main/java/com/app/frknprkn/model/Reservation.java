@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 
 @Entity
-public class reservation {
+public class Reservation {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,10 +21,10 @@ public class reservation {
     private String status;
     private BigDecimal amount;
 
-    public reservation() {
+    public Reservation() {
     }
 
-    public reservation(Integer id, LocalDateTime startDatetime, LocalDateTime endDatetime, String status, BigDecimal amount) {
+    public Reservation(Integer id, LocalDateTime startDatetime, LocalDateTime endDatetime, String status, BigDecimal amount) {
         this.id = id;
         this.startDatetime = startDatetime;
         this.endDatetime = endDatetime;
@@ -75,7 +75,7 @@ public class reservation {
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
-        reservation that = (reservation) o;
+        Reservation that = (Reservation) o;
         return Objects.equals(id, that.id)
                 && Objects.equals(startDatetime, that.startDatetime)
                 && Objects.equals(endDatetime, that.endDatetime)
