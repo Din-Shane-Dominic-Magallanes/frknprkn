@@ -1,0 +1,32 @@
+services:
+  db:
+    container_name: postgres-frknprkn
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: frknprkn
+      POSTGRES_PASSWORD: password
+      PGDATA: /data/postgres-frknprkn
+    volumes:
+      - db:/data/postgres
+    ports:
+      - "5332:5432"
+    networks:
+      - db
+    restart: unless-stopped
+
+  pgadmin:
+    container_name: pgadmin4
+    image: dpage/pgadmin4
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: frknprkn@email.com
+      PGADMIN_DEFAULT_PASSWORD: frknprkn
+    ports:
+      - "5050:80"
+
+networks:
+  db:
+    driver: bridge
+
+volumes:
+  db:
