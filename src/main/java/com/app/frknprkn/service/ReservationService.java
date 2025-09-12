@@ -2,8 +2,11 @@ package com.app.frknprkn.service;
 
 import com.app.frknprkn.model.Reservation;
 import com.app.frknprkn.repository.ReservationRepository;
+import jakarta.annotation.PostConstruct;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -13,6 +16,33 @@ public class ReservationService {
 
     public ReservationService(ReservationRepository reservationRepository) {
         this.reservationRepository = reservationRepository;
+    }
+
+    @PostConstruct
+    public void initData() {
+        reservationRepository.save(new Reservation(
+                null,
+                LocalDateTime.now().plusDays(1),
+                LocalDateTime.now().plusDays(1).plusHours(2),
+                "CONFIRMED",
+                new BigDecimal("150.00")
+        ));
+
+        reservationRepository.save(new Reservation(
+                null,
+                LocalDateTime.now().plusDays(2),
+                LocalDateTime.now().plusDays(2).plusHours(3),
+                "PENDING",
+                new BigDecimal("200.00")
+        ));
+
+        reservationRepository.save(new Reservation(
+                null,
+                LocalDateTime.now().plusDays(3),
+                LocalDateTime.now().plusDays(3).plusHours(1),
+                "CANCELLED",
+                new BigDecimal("75.50")
+        ));
     }
 
     public List<Reservation> getAllReservations() {
