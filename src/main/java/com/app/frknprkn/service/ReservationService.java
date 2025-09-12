@@ -18,4 +18,31 @@ public class ReservationService {
     public List<Reservation> getAllReservations() {
         return reservationRepository.findAll();
     }
+
+    public Reservation getReservationById(Integer id) {
+        return reservationRepository.findById(id)
+                .orElseThrow(() -> new IllegalStateException("Reservation with id " + id + " not found"));
+    }
+
+    public void insertReservation(Reservation reservation) {
+        reservationRepository.save(reservation);
+    }
+
+    public void updateReservation(Integer id, Reservation updatedReservation) {
+        Reservation existingReservation = reservationRepository.findById(id)
+                .orElseThrow(() -> new IllegalStateException("Reservation with id " + id + " not found"));
+
+        existingReservation.setStartDatetime(updatedReservation.getStartDatetime());
+        existingReservation.setEndDatetime(updatedReservation.getEndDatetime());
+        existingReservation.setStatus(updatedReservation.getStatus());
+        existingReservation.setAmount(updatedReservation.getAmount());
+
+        reservationRepository.save(existingReservation);
+    }
+
+    public void removeReservation(Integer id) {
+        Reservation reservation = reservationRepository.findById(id)
+                .orElseThrow(() -> new IllegalStateException("Reservation with id " + id + " not found"));
+        reservationRepository.delete(reservation);
+    }
 }

@@ -1,11 +1,8 @@
 package com.app.frknprkn.controller;
 
 import com.app.frknprkn.model.Reservation;
-import com.app.frknprkn.repository.ReservationRepository;
 import com.app.frknprkn.service.ReservationService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -15,7 +12,7 @@ public class ReservationController {
 
     private final ReservationService reservationService;
 
-    public ReservationController(ReservationService reservationService){
+    public ReservationController(ReservationService reservationService) {
         this.reservationService = reservationService;
     }
 
@@ -24,4 +21,23 @@ public class ReservationController {
         return reservationService.getAllReservations();
     }
 
+    @GetMapping("{id}")
+    public Reservation getReservationById(@PathVariable Integer id) {
+        return reservationService.getReservationById(id);
+    }
+
+    @PostMapping
+    public void addNewReservation(@RequestBody Reservation reservation) {
+        reservationService.insertReservation(reservation);
+    }
+
+    @PutMapping("{id}")
+    public void updateReservation(@PathVariable Integer id, @RequestBody Reservation reservation) {
+        reservationService.updateReservation(id, reservation);
+    }
+
+    @DeleteMapping("{id}")
+    public void deleteReservation(@PathVariable Integer id) {
+        reservationService.removeReservation(id);
+    }
 }
